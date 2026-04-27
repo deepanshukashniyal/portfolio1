@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deepanshu Kashniyal · UI/UX Designer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --ink: #0D0D14;
+    --indigo: #4F46E5;
+    --indigo-light: #818CF8;
+    --indigo-pale: #EEF2FF;
+    --slate: #374151;
+    --muted: #6B7280;
+    --border: #E5E7EB;
+    --bg: #FAFAFA;
+    --white: #ffffff;
+    --card: #ffffff;
+    --radius: 16px;
+  }
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--slate);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE TEXTURE OVERLAY ─────────────────────────────── */
+  body::before {
+    content: '';
+    position: fixed; inset: 0; z-index: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.035'/%3E%3C/svg%3E");
+    pointer-events: none;
+  }
+
+  /* ── NAV ──────────────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 48px;
+    background: rgba(250,250,250,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem; color: var(--ink); letter-spacing: -0.02em; }
+  .nav-logo span { color: var(--indigo); }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a { font-size: 0.875rem; font-weight: 500; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--indigo); }
+
+  /* ── HERO ─────────────────────────────────────────────── */
+  .hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 120px 48px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-blob {
+    position: absolute; top: -120px; right: -80px;
+    width: 600px; height: 600px; border-radius: 50%;
+    background: radial-gradient(circle, #C7D2FE 0%, #EEF2FF 50%, transparent 70%);
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+  }
+  @keyframes float { 0%,100%{transform:translateY(0) scale(1)} 50%{transform:translateY(-24px) scale(1.03)} }
+
+  .hero-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--indigo-pale); border: 1px solid #C7D2FE;
+    color: var(--indigo); font-size: 0.8rem; font-weight: 600;
+    padding: 6px 14px; border-radius: 999px;
+    margin-bottom: 24px; width: fit-content;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-tag::before { content: '●'; font-size: 0.5rem; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 7vw, 5.5rem);
+    font-weight: 800; line-height: 1.04;
+    letter-spacing: -0.03em; color: var(--ink);
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--indigo); font-style: normal; }
+  .hero-sub {
+    max-width: 520px; margin-top: 20px; font-size: 1.05rem; color: var(--muted);
+    font-weight: 300; line-height: 1.7;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-cta { display: flex; gap: 14px; margin-top: 36px; animation: fadeUp 0.7s 0.3s ease both; }
+  .btn-primary {
+    background: var(--indigo); color: var(--white);
+    padding: 13px 28px; border-radius: 10px; font-weight: 600; font-size: 0.9rem;
+    text-decoration: none; transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 4px 18px rgba(79,70,229,0.35);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(79,70,229,0.45); }
+  .btn-ghost {
+    border: 1.5px solid var(--border); color: var(--slate);
+    padding: 13px 28px; border-radius: 10px; font-weight: 500; font-size: 0.9rem;
+    text-decoration: none; transition: border-color 0.15s, color 0.15s;
+  }
+  .btn-ghost:hover { border-color: var(--indigo); color: var(--indigo); }
+
+  .hero-stats {
+    display: flex; gap: 40px; margin-top: 56px;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-num { font-family: 'Syne', sans-serif; font-size: 2rem; font-weight: 800; color: var(--ink); }
+  .stat-label { font-size: 0.78rem; color: var(--muted); font-weight: 400; margin-top: 2px; }
+
+  @keyframes fadeUp { from{opacity:0;transform:translateY(20px)} to{opacity:1;transform:translateY(0)} }
+
+  /* ── SECTION ──────────────────────────────────────────── */
+  section { padding: 96px 48px; position: relative; }
+  .section-label {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em;
+    text-transform: uppercase; color: var(--indigo); margin-bottom: 12px;
+  }
+  .section-heading {
+    font-family: 'Syne', sans-serif; font-size: clamp(1.8rem,4vw,2.6rem);
+    font-weight: 800; color: var(--ink); letter-spacing: -0.02em; margin-bottom: 48px;
+  }
+
+  /* ── PROJECTS ─────────────────────────────────────────── */
+  #work { background: var(--white); }
+  .projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px,1fr)); gap: 28px; }
+  .project-card {
+    border: 1px solid var(--border); border-radius: var(--radius);
+    overflow: hidden; background: var(--card);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+    cursor: pointer;
+  }
+  .project-card:hover { transform: translateY(-6px); box-shadow: 0 20px 60px rgba(0,0,0,0.1); }
+  .project-thumb {
+    height: 220px; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .thumb-irctc {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  }
+
+  .thumb-mock {
+    width: 140px; height: 240px; background: rgba(255,255,255,0.15);
+    border-radius: 20px; border: 2px solid rgba(255,255,255,0.4);
+    display: flex; flex-direction: column; align-items: center; justify-content: flex-start;
+    padding: 16px 12px; gap: 8px; position: relative; overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.15);
+    transform: rotate(-3deg);
+  }
+  .thumb-mock2 { transform: rotate(3deg) translateX(20px); }
+  .mock-bar { width: 100%; height: 8px; background: rgba(255,255,255,0.4); border-radius: 4px; }
+  .mock-big { width: 100%; height: 40px; background: rgba(255,255,255,0.25); border-radius: 8px; }
+  .mock-row { width: 100%; height: 24px; background: rgba(255,255,255,0.2); border-radius: 6px; }
+  .mock-btn { width: 80%; height: 20px; background: rgba(255,255,255,0.5); border-radius: 10px; margin-top: auto; }
+  .mock-icon { width: 32px; height: 32px; background: rgba(255,255,255,0.6); border-radius: 50%; }
+  .mock-label { font-size: 8px; color: rgba(255,255,255,0.8); font-weight: 600; letter-spacing: 0.05em; text-align: center; }
+
+  .project-body { padding: 24px; }
+  .project-type { font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em; color: var(--indigo); text-transform: uppercase; margin-bottom: 8px; }
+  .project-title { font-family: 'Syne', sans-serif; font-size: 1.2rem; font-weight: 700; color: var(--ink); margin-bottom: 10px; }
+  .project-desc { font-size: 0.875rem; color: var(--muted); line-height: 1.6; margin-bottom: 16px; }
+  .project-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--indigo-pale); color: var(--indigo);
+    font-size: 0.72rem; font-weight: 600; padding: 4px 10px; border-radius: 6px;
+  }
+  .project-outcomes { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--border); display: flex; gap: 20px; }
+  .outcome { text-align: center; }
+  .outcome-num { font-family: 'Syne', sans-serif; font-size: 1.3rem; font-weight: 800; color: var(--indigo); }
+  .outcome-label { font-size: 0.7rem; color: var(--muted); }
+
+  /* ── SPOTIFY CARD ─────────────────────────────────────── */
+  .thumb-spotify {
+    background: #000; position: relative; overflow: hidden;
+  }
+  .thumb-spotify::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 30% 50%, #1DB95425 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, #1DB95415 0%, transparent 50%);
+  }
+  .spotify-screens {
+    display: flex; gap: 10px; align-items: center; justify-content: center;
+    padding: 20px; height: 100%;
+  }
+  .sp-screen {
+    width: 110px; height: 185px; background: #121212;
+    border-radius: 14px; border: 1px solid #282828;
+    padding: 10px 8px; display: flex; flex-direction: column; gap: 6px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.6);
+    flex-shrink: 0;
+  }
+  .sp-s1 { transform: rotate(-4deg) translateY(4px); }
+  .sp-s2 { transform: rotate(3deg) translateY(-4px); }
+  .sp-head { width: 60%; height: 6px; background: #333; border-radius: 3px; }
+  .sp-album { width: 100%; height: 60px; background: linear-gradient(135deg,#1DB954,#158a3e); border-radius: 8px; flex-shrink:0; }
+  .sp-title-row { display: flex; justify-content: space-between; align-items: center; }
+  .sp-t1 { width: 65%; height: 6px; background: #fff; border-radius: 3px; }
+  .sp-heart { width: 10px; height: 10px; background: #1DB954; border-radius: 50%; }
+  .sp-t2 { width: 45%; height: 5px; background: #535353; border-radius: 3px; }
+  .sp-progress { width: 100%; height: 3px; background: #535353; border-radius: 2px; flex-shrink:0; }
+  .sp-filled { width: 40%; height: 100%; background: #1DB954; border-radius: 2px; }
+  .sp-controls { display: flex; justify-content: space-between; align-items: center; margin-top: auto; }
+  .sp-ctrl-btn { width: 14px; height: 14px; background: #535353; border-radius: 50%; }
+  .sp-ctrl-play { width: 22px; height: 22px; background: #fff; border-radius: 50%; }
+  .sp-search-bar { width: 100%; height: 16px; background: #282828; border-radius: 8px; flex-shrink:0; }
+  .sp-card-row { display: flex; gap: 5px; flex-shrink:0; }
+  .sp-mini-card { flex: 1; height: 32px; border-radius: 6px; }
+  .sp-green  { background: #1DB954; }
+  .sp-purple { background: #7B2FBE; }
+  .sp-orange { background: #E8651A; }
+  .sp-blue   { background: #1E6FB0; }
+  .sp-pink   { background: #E13300; }
+  .sp-teal   { background: #0D73EC; }
+
+  /* ── PROCESS ──────────────────────────────────────────── */
+  #process { background: var(--ink); }
+  #process .section-label { color: var(--indigo-light); }
+  #process .section-heading { color: var(--white); }
+  .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px,1fr)); gap: 2px; }
+  .process-step {
+    background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08);
+    padding: 32px 24px; transition: background 0.2s;
+  }
+  .process-step:hover { background: rgba(79,70,229,0.15); }
+  .step-num { font-family: 'Syne', sans-serif; font-size: 2.5rem; font-weight: 800; color: rgba(255,255,255,0.1); margin-bottom: 12px; }
+  .step-name { font-family: 'Syne', sans-serif; font-size: 1rem; font-weight: 700; color: var(--white); margin-bottom: 8px; }
+  .step-desc { font-size: 0.8rem; color: rgba(255,255,255,0.45); line-height: 1.6; }
+
+  /* ── SKILLS ───────────────────────────────────────────── */
+  #skills { background: var(--bg); }
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 20px; }
+  .skill-card {
+    background: var(--white); border: 1px solid var(--border);
+    border-radius: 12px; padding: 24px;
+  }
+  .skill-card-title { font-family: 'Syne', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--indigo); letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 14px; }
+  .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip { background: var(--indigo-pale); color: var(--slate); font-size: 0.8rem; padding: 5px 11px; border-radius: 7px; font-weight: 500; }
+
+  /* ── ABOUT ────────────────────────────────────────────── */
+  #about { background: var(--white); }
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; }
+  .about-visual {
+    aspect-ratio: 1; border-radius: var(--radius);
+    background: linear-gradient(135deg, #4F46E5 0%, #818CF8 100%);
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Syne', sans-serif; font-size: 6rem; font-weight: 800;
+    color: rgba(255,255,255,0.15); user-select: none;
+    position: relative; overflow: hidden;
+  }
+  .about-visual::after {
+    content: 'DK'; position: absolute;
+    font-size: 7rem; color: rgba(255,255,255,0.08);
+    letter-spacing: -0.05em;
+  }
+  .about-visual-inner {
+    position: absolute; inset: 30px;
+    border-radius: 50%; border: 2px dashed rgba(255,255,255,0.2);
+    animation: spin 20s linear infinite;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .about-text p { font-size: 0.975rem; line-height: 1.75; color: var(--muted); margin-bottom: 16px; }
+  .about-text p strong { color: var(--ink); }
+  .contact-links { display: flex; flex-direction: column; gap: 10px; margin-top: 24px; }
+  .contact-link { display: flex; align-items: center; gap: 10px; font-size: 0.875rem; color: var(--muted); text-decoration: none; }
+  .contact-link:hover { color: var(--indigo); }
+  .contact-icon { width: 32px; height: 32px; background: var(--indigo-pale); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 0.85rem; }
+
+  /* ── FOOTER ───────────────────────────────────────────── */
+  footer {
+    background: var(--ink); padding: 40px 48px;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-brand { font-family: 'Syne', sans-serif; font-weight: 800; color: var(--white); font-size: 1rem; }
+  .footer-brand span { color: var(--indigo-light); }
+  .footer-note { font-size: 0.8rem; color: rgba(255,255,255,0.35); }
+
+  /* ── RESPONSIVE ───────────────────────────────────────── */
+  @media (max-width: 768px) {
+    nav { padding: 16px 24px; }
+    .nav-links { display: none; }
+    section, .hero { padding: 72px 24px; }
+    .about-grid { grid-template-columns: 1fr; }
+    .about-visual { display: none; }
+    footer { padding: 32px 24px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">dee<span>.</span>designs</div>
+  <ul class="nav-links">
+    <li><a href="#work">Work</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="mailto:deepanshukashniyal@gmail.com" class="btn-primary" style="padding:10px 20px;font-size:0.82rem;">Hire me →</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-blob"></div>
+  <div class="hero-tag">Open to UI/UX Internships · 2025–26</div>
+  <h1>Designing<br/><em>clarity</em><br/>from chaos.</h1>
+  <p class="hero-sub">I'm Deepanshu — a CS undergrad and UI/UX designer who turns complex digital flows into intuitive, human-centered products using Figma and structured design thinking.</p>
+  <div class="hero-cta">
+    <a href="#work" class="btn-primary">View Case Studies ↓</a>
+    <a href="mailto:deepanshukashniyal@gmail.com" class="btn-ghost">Get in Touch</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="stat-num">2</div><div class="stat-label">End-to-End<br/>UX Case Studies</div></div>
+    <div><div class="stat-num">10+</div><div class="stat-label">Figma Screens<br/>Delivered</div></div>
+    <div><div class="stat-num">60+</div><div class="stat-label">Design Hours<br/>Logged</div></div>
+    <div><div class="stat-num">50+</div><div class="stat-label">People Impacted<br/>via NGO Work</div></div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-label">Selected Work</div>
+  <div class="section-heading">Case Studies</div>
+  <div class="projects-grid">
+
+    <!-- Project 1 -->
+    <div class="project-card">
+      <div class="project-thumb thumb-irctc">
+        <div class="thumb-mock">
+          <div class="mock-icon"></div>
+          <div class="mock-label">IRCTC</div>
+          <div class="mock-big"></div>
+          <div class="mock-bar"></div>
+          <div class="mock-row"></div>
+          <div class="mock-row"></div>
+          <div class="mock-btn"></div>
+        </div>
+        <div class="thumb-mock thumb-mock2" style="margin-left:-30px;">
+          <div class="mock-icon"></div>
+          <div class="mock-label">Seat Select</div>
+          <div class="mock-big"></div>
+          <div class="mock-bar"></div>
+          <div class="mock-row"></div>
+          <div class="mock-btn"></div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-type">UX Case Study · Mobile</div>
+        <div class="project-title">IRCTC App Redesign</div>
+        <div class="project-desc">Identified 8+ critical usability pain points via heuristic evaluation, then redesigned 5 key screens with a mobile-first approach — reducing booking steps by an estimated 40%.</div>
+        <div class="project-tags">
+          <span class="tag">Figma</span>
+          <span class="tag">User Research</span>
+          <span class="tag">Heuristic Eval</span>
+          <span class="tag">Prototyping</span>
+          <span class="tag">Personas</span>
+        </div>
+        <div class="project-outcomes">
+          <div class="outcome"><div class="outcome-num">5</div><div class="outcome-label">Screens Redesigned</div></div>
+          <div class="outcome"><div class="outcome-num">8+</div><div class="outcome-label">Pain Points Found</div></div>
+          <div class="outcome"><div class="outcome-num">~40%</div><div class="outcome-label">Fewer Booking Steps</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2 - Spotify Redesign -->
+    <div class="project-card">
+      <div class="project-thumb thumb-spotify">
+        <svg class="spotify-logo-bg" viewBox="0 0 168 168" xmlns="http://www.w3.org/2000/svg" width="64" height="64" style="position:absolute;top:16px;left:50%;transform:translateX(-50%);opacity:0.18;">
+          <path fill="#fff" d="M84 0C37.6 0 0 37.6 0 84s37.6 84 84 84 84-37.6 84-84S130.4 0 84 0zm38.5 121.2c-1.5 2.5-4.8 3.3-7.3 1.8-20-12.2-45.2-15-74.9-8.2-2.9.7-5.7-1.1-6.4-4-.7-2.9 1.1-5.7 4-6.4 32.5-7.4 60.4-4.2 82.9 9.5 2.5 1.5 3.3 4.8 1.7 7.3zm10.3-22.8c-1.9 3.1-5.9 4-9 2.2-22.9-14.1-57.8-18.2-84.9-9.9-3.5 1-7.2-1-8.2-4.5-1-3.5 1-7.2 4.5-8.2 31-9.4 69.5-4.8 95.8 11.4 3.1 1.9 4 5.9 1.8 9zm.9-23.7c-27.5-16.3-72.9-17.8-99.2-9.8-4.2 1.3-8.7-1.1-10-5.3-1.3-4.2 1.1-8.7 5.3-10 30.2-9.2 80.4-7.4 112.1 11.3 3.8 2.2 5 7.1 2.7 10.9-2.2 3.7-7.1 5-10.9 2.7v.2z"/>
+        </svg>
+        <div class="spotify-screens">
+          <div class="sp-screen sp-s1">
+            <div class="sp-head"></div>
+            <div class="sp-album"></div>
+            <div class="sp-title-row"><div class="sp-t1"></div><div class="sp-heart"></div></div>
+            <div class="sp-t2"></div>
+            <div class="sp-progress"><div class="sp-filled"></div></div>
+            <div class="sp-controls">
+              <div class="sp-ctrl-btn"></div>
+              <div class="sp-ctrl-play"></div>
+              <div class="sp-ctrl-btn"></div>
+            </div>
+          </div>
+          <div class="sp-screen sp-s2">
+            <div class="sp-head"></div>
+            <div class="sp-search-bar"></div>
+            <div class="sp-card-row">
+              <div class="sp-mini-card sp-green"></div>
+              <div class="sp-mini-card sp-purple"></div>
+            </div>
+            <div class="sp-card-row">
+              <div class="sp-mini-card sp-orange"></div>
+              <div class="sp-mini-card sp-blue"></div>
+            </div>
+            <div class="sp-card-row">
+              <div class="sp-mini-card sp-pink"></div>
+              <div class="sp-mini-card sp-teal"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="project-body">
+        <div class="project-type">UI Redesign Case Study · Mobile</div>
+        <div class="project-title">Spotify App Redesign</div>
+        <div class="project-desc">Audited Spotify's mobile UI for usability friction, then redesigned 6 core screens with a refreshed dark-mode design system — improving visual hierarchy, accessibility, and music discovery flow.</div>
+        <div class="project-tags">
+          <span class="tag">Figma</span>
+          <span class="tag">Dark Mode UI</span>
+          <span class="tag">Design System</span>
+          <span class="tag">Heuristic Eval</span>
+          <span class="tag">Component Library</span>
+        </div>
+        <div class="project-outcomes">
+          <div class="outcome"><div class="outcome-num">6</div><div class="outcome-label">Screens Redesigned</div></div>
+          <div class="outcome"><div class="outcome-num">WCAG</div><div class="outcome-label">Contrast Compliant</div></div>
+          <div class="outcome"><div class="outcome-num">✓</div><div class="outcome-label">Design System Built</div></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section id="process">
+  <div class="section-label">How I work</div>
+  <div class="section-heading">My Design Process</div>
+  <div class="process-steps">
+    <div class="process-step">
+      <div class="step-num">01</div>
+      <div class="step-name">Discover</div>
+      <div class="step-desc">User research, heuristic evaluation, competitive benchmarking, and stakeholder interviews to understand the problem space.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">02</div>
+      <div class="step-name">Define</div>
+      <div class="step-desc">Synthesizing insights into user personas, journey maps, and clear problem statements that guide design decisions.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">03</div>
+      <div class="step-name">Ideate</div>
+      <div class="step-desc">Information architecture, user flows, and divergent sketching to explore a wide solution space before converging.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">04</div>
+      <div class="step-name">Design</div>
+      <div class="step-desc">Wireframes → high-fidelity Figma screens using component libraries, design tokens, and accessibility-first layouts.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">05</div>
+      <div class="step-name">Prototype</div>
+      <div class="step-desc">Interactive Figma prototypes with realistic task flows for usability testing and stakeholder walkthroughs.</div>
+    </div>
+    <div class="process-step">
+      <div class="step-num">06</div>
+      <div class="step-name">Iterate</div>
+      <div class="step-desc">Test, gather feedback, and refine — treating design as a living process, not a one-time deliverable.</div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Toolkit</div>
+  <div class="section-heading">Skills & Tools</div>
+  <div class="skills-grid">
+    <div class="skill-card">
+      <div class="skill-card-title">🎨 Design</div>
+      <div class="skill-list">
+        <span class="skill-chip">Figma</span>
+        <span class="skill-chip">Wireframing</span>
+        <span class="skill-chip">Prototyping</span>
+        <span class="skill-chip">Component Libraries</span>
+        <span class="skill-chip">Auto Layout</span>
+        <span class="skill-chip">Design Thinking</span>
+        <span class="skill-chip">Canva</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">🔍 UX Research</div>
+      <div class="skill-list">
+        <span class="skill-chip">Heuristic Evaluation</span>
+        <span class="skill-chip">User Personas</span>
+        <span class="skill-chip">Journey Mapping</span>
+        <span class="skill-chip">User Flows</span>
+        <span class="skill-chip">Usability Testing</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">💻 Engineering</div>
+      <div class="skill-list">
+        <span class="skill-chip">Python</span>
+        <span class="skill-chip">C</span>
+        <span class="skill-chip">Git / GitHub</span>
+        <span class="skill-chip">FastAPI</span>
+        <span class="skill-chip">Docker</span>
+        <span class="skill-chip">VS Code</span>
+      </div>
+    </div>
+    <div class="skill-card">
+      <div class="skill-card-title">📊 Data / ML</div>
+      <div class="skill-list">
+        <span class="skill-chip">Pandas</span>
+        <span class="skill-chip">NumPy</span>
+        <span class="skill-chip">Scikit-learn</span>
+        <span class="skill-chip">OpenCV</span>
+        <span class="skill-chip">LangChain</span>
+        <span class="skill-chip">NLP</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Background</div>
+  <div class="section-heading">About Me</div>
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-visual-inner"></div>
+    </div>
+    <div class="about-text">
+      <p>I'm <strong>Deepanshu Kashniyal</strong>, a second-year Computer Science (Data Science) student at Amity University, Noida — with a focused passion for UI/UX design.</p>
+      <p>My CS background means I don't just design screens — I understand the systems behind them. Whether it's <strong>Figma prototyping, heuristic evaluation</strong>, or thinking about how ML-driven features shape user behavior, I bring both sides of the table together.</p>
+      <p>Most recently, I worked as a <strong>Design & Marketing Intern at Umeed NGO</strong>, where I created outreach materials and helped streamline operational workflows. I'm now actively seeking a UI/UX internship where I can contribute meaningfully and grow within a product-driven team.</p>
+      <p>📍 Delhi, India &nbsp;·&nbsp; Available immediately &nbsp;·&nbsp; Open to remote or in-person</p>
+      <div class="contact-links">
+        <a href="mailto:deepanshukashniyal@gmail.com" class="contact-link">
+          <div class="contact-icon">✉</div> deepanshukashniyal@gmail.com
+        </a>
+        <a href="https://www.linkedin.com/in/deepanshu-kashniyal-b347b0313/" target="_blank" class="contact-link">
+          <div class="contact-icon">in</div> linkedin.com/in/deepanshu-kashniyal-b347b0313
+        </a>
+        <a href="tel:+918755724687" class="contact-link">
+          <div class="contact-icon">📱</div> +91-87557 24687
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-brand">dee<span>.</span>designs</div>
+  <div class="footer-note">Deepanshu Kashniyal · UI/UX Designer · © 2026</div>
+  <a href="mailto:deepanshukashniyal@gmail.com" class="btn-primary" style="font-size:0.82rem;padding:10px 20px;">Start a conversation →</a>
+</footer>
+
+</body>
+</html>
